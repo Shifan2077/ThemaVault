@@ -32,7 +32,7 @@ const ProductDetail = () => {
         'FDA Approved Food-Safe Materials'
       ],
       specifications: {
-        'Capacity': '250ml',
+        'Capacity': '5L',
         'Temperature Range': '-40°C to +100°C',
         'Retention Time': '144 Hours (6 Days)',
         'Material': 'Aerospace-Grade Composite',
@@ -40,8 +40,8 @@ const ProductDetail = () => {
         'Dimensions': '12cm x 8cm x 8cm'
       },
       sizes: [
-        { name: 'Mini', capacity: '250ml', price: 12000 },
-        { name: 'Small', capacity: '500ml', price: 13000 }
+        { name: 'Mini', capacity: '12L', price: 12000 },
+        { name: 'Small', capacity: '13L', price: 13000 }
       ],
       images: [
         '/src/assets/sample_img.jpeg',
@@ -75,8 +75,8 @@ const ProductDetail = () => {
         'Dimensions': '60cm x 40cm x 30cm'
       },
       sizes: [
-        { name: 'Large', capacity: '50L', price: 15000 },
-        { name: 'Extra Large', capacity: '75L', price: 17000 }
+        { name: 'Large', capacity: '15L', price: 15000 },
+        { name: 'Extra Large', capacity: '18L', price: 18000 }
       ],
       images: [
         '/src/assets/sample_img.jpeg',
@@ -111,7 +111,7 @@ const ProductDetail = () => {
       },
       sizes: [
         { name: 'Extra Large', capacity: '20L', price: 20000 },
-        { name: 'XXL', capacity: '30L', price: 22000 }
+        { name: 'XXL', capacity: '22L', price: 22000 }
       ],
       images: [
         '/src/assets/sample_img.jpeg',
@@ -137,7 +137,7 @@ const ProductDetail = () => {
         'FDA Approved Food-Safe Materials'
       ],
       specifications: {
-        'Capacity': '5 Liters',
+        'Capacity': '25 Liters',
         'Temperature Range': '-40°C to +100°C',
         'Retention Time': '144 Hours (6 Days)',
         'Material': 'Premium Aerospace Composite',
@@ -145,8 +145,8 @@ const ProductDetail = () => {
         'Dimensions': '35cm x 25cm x 20cm'
       },
       sizes: [
-        { name: 'Medium', capacity: '5L', price: 25000 },
-        { name: 'Large', capacity: '8L', price: 27000 }
+        { name: 'Medium', capacity: '25L', price: 25000 },
+        { name: 'Large', capacity: '30L', price: 27000 }
       ],
       images: [
         '/src/assets/sample_img.jpeg',

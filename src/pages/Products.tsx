@@ -27,7 +27,7 @@ const Products = () => {
       image: '/src/assets/sample_img.jpeg',
       rating: 4.7,
       reviews: 94,
-      features: ['250ml Capacity', '6-Day Retention', 'Ultra Compact'],
+      features: ['5L Capacity', '6-Day Retention', 'Ultra Compact'],
       sizes: ['Mini', 'Small']
     },
     {
@@ -39,7 +39,7 @@ const Products = () => {
       image: '/src/assets/sample_img.jpeg',
       rating: 5.0,
       reviews: 67,
-      features: ['50L Capacity', '6-Day Retention', 'Elite Performance'],
+      features: ['12L Capacity', '6-Day Retention', 'Elite Performance'],
       sizes: ['Large', 'Extra Large']
     },
     {
@@ -47,11 +47,11 @@ const Products = () => {
       name: 'Tbox Industrial',
       category: 'industrial',
       price: 20000,
-      originalPrice: 25000,
+      originalPrice: 22000,
       image: '/src/assets/sample_img.jpeg',
       rating: 4.9,
       reviews: 156,
-      features: ['20L Capacity', '6-Day Retention', 'Industrial Strength'],
+      features: ['15L Capacity', '6-Day Retention', 'Industrial Strength'],
       sizes: ['Extra Large', 'XXL']
     },
     {
@@ -63,7 +63,7 @@ const Products = () => {
       image: '/src/assets/sample_img.jpeg',
       rating: 4.8,
       reviews: 203,
-      features: ['5L Capacity', '6-Day Retention', 'Maximum Features'],
+      features: ['25L Capacity', '6-Day Retention', 'Maximum Features'],
       sizes: ['Medium', 'Large']
     }
   ]
