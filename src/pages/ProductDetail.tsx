@@ -1,54 +1,163 @@
+
 import React, { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {Star, ShoppingCart, Truck, Shield, ArrowLeft, Plus, Minus, Thermometer, Clock, Award} from 'lucide-react'
 import { useCartStore } from '../store/cartStore'
 import toast from 'react-hot-toast'
-import img from '../sample_img.jpeg'
 
 const ProductDetail = () => {
   const { id } = useParams()
   const [selectedSize, setSelectedSize] = useState('')
   const [quantity, setQuantity] = useState(1)
+  const [selectedImage, setSelectedImage] = useState(0)
   const addItem = useCartStore(state => state.addItem)
 
-  // Mock product data - in real app, this would come from API
-  const product = {
-    id: id || '1',
-    name: 'ThermaVault Pro',
-    price: 599,
-    originalPrice: 799,
-    rating: 5.0,
-    reviews: 89,
-    description: 'The ThermaVault Pro represents the pinnacle of temperature retention technology. Engineered with aerospace-grade materials and revolutionary insulation science, it maintains precise temperatures for 6 full days without any external power source.',
-    features: [
-      '6-Day Temperature Retention Guarantee',
-      'Aerospace-Grade Insulation Materials',
-      'Zero Energy Consumption Required',
-      'Precision Temperature Control (±0.5°C)',
-      'Lifetime Warranty Included',
-      'FDA Approved Food-Safe Materials'
-    ],
-    specifications: {
-      'Capacity': '2 Liters',
-      'Temperature Range': '-40°C to +100°C',
-      'Retention Time': '144 Hours (6 Days)',
-      'Material': 'Aerospace-Grade Composite',
-      'Weight': '1.2 kg',
-      'Dimensions': '25cm x 15cm x 15cm'
+  // Product data for the four specified models
+  const products = {
+    '1': {
+      id: '1',
+      name: 'Tbox Mini',
+      price: 12000,
+      originalPrice: 15000,
+      rating: 4.7,
+      reviews: 94,
+      description: 'The Tbox Mini is perfect for personal use. Despite its compact size, it delivers the same revolutionary 6-day temperature retention technology in an ultra-portable design.',
+      features: [
+        '6-Day Temperature Retention Guarantee',
+        'Ultra-Compact Portable Design',
+        'Zero Energy Consumption Required',
+        'Precision Temperature Control (±0.5°C)',
+        'Lifetime Warranty Included',
+        'FDA Approved Food-Safe Materials'
+      ],
+      specifications: {
+        'Capacity': '250ml',
+        'Temperature Range': '-40°C to +100°C',
+        'Retention Time': '144 Hours (6 Days)',
+        'Material': 'Aerospace-Grade Composite',
+        'Weight': '0.3 kg',
+        'Dimensions': '12cm x 8cm x 8cm'
+      },
+      sizes: [
+        { name: 'Mini', capacity: '250ml', price: 12000 },
+        { name: 'Small', capacity: '500ml', price: 13000 }
+      ],
+      images: [
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg'
+      ]
     },
-    sizes: [
-      { name: 'Medium', capacity: '2L', price: 599 },
-      { name: 'Large', capacity: '3.5L', price: 699 },
-      { name: 'Extra Large', capacity: '5L', price: 799 }
-    ],
-    images: [
-      img,
-      img,
-      img,
-      img
-    ]
+    '2': {
+      id: '2',
+      name: 'Tbox Elite',
+      price: 15000,
+      originalPrice: 18000,
+      rating: 5.0,
+      reviews: 67,
+      description: 'The Tbox Max delivers maximum performance with its large capacity while maintaining our signature 6-day temperature retention. Perfect for professional and extended use.',
+      features: [
+        '6-Day Temperature Retention Guarantee',
+        'Maximum Capacity Design',
+        'Zero Energy Consumption Required',
+        'Precision Temperature Control (±0.5°C)',
+        'Lifetime Warranty Included',
+        'FDA Approved Food-Safe Materials'
+      ],
+      specifications: {
+        'Capacity': '50 Liters',
+        'Temperature Range': '-40°C to +100°C',
+        'Retention Time': '144 Hours (6 Days)',
+        'Material': 'Aerospace-Grade Composite',
+        'Weight': '8.5 kg',
+        'Dimensions': '60cm x 40cm x 30cm'
+      },
+      sizes: [
+        { name: 'Large', capacity: '50L', price: 15000 },
+        { name: 'Extra Large', capacity: '75L', price: 17000 }
+      ],
+      images: [
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg'
+      ]
+    },
+    '3': {
+      id: '3',
+      name: 'Tbox Industrial',
+      price: 20000,
+      originalPrice: 25000,
+      rating: 4.9,
+      reviews: 156,
+      description: 'The Tbox Industrial is built for demanding industrial applications. With enhanced durability and industrial-strength construction, it maintains perfect temperatures for 6 days in the harshest environments.',
+      features: [
+        '6-Day Temperature Retention Guarantee',
+        'Industrial-Strength Construction',
+        'Zero Energy Consumption Required',
+        'Precision Temperature Control (±0.5°C)',
+        'Lifetime Warranty Included',
+        'FDA Approved Food-Safe Materials'
+      ],
+      specifications: {
+        'Capacity': '20 Liters',
+        'Temperature Range': '-40°C to +100°C',
+        'Retention Time': '144 Hours (6 Days)',
+        'Material': 'Military-Grade Composite',
+        'Weight': '4.2 kg',
+        'Dimensions': '45cm x 30cm x 25cm'
+      },
+      sizes: [
+        { name: 'Extra Large', capacity: '20L', price: 20000 },
+        { name: 'XXL', capacity: '30L', price: 22000 }
+      ],
+      images: [
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg'
+      ]
+    },
+    '4': {
+      id: '4',
+      name: 'Tbox Max',
+      price: 25000,
+      originalPrice: 30000,
+      rating: 4.8,
+      reviews: 203,
+      description: 'The Tbox Elite represents the pinnacle of temperature retention technology. With elite features and premium construction, it delivers unmatched performance for the most demanding applications.',
+      features: [
+        '6-Day Temperature Retention Guarantee',
+        'Elite Premium Features',
+        'Zero Energy Consumption Required',
+        'Precision Temperature Control (±0.5°C)',
+        'Lifetime Warranty Included',
+        'FDA Approved Food-Safe Materials'
+      ],
+      specifications: {
+        'Capacity': '5 Liters',
+        'Temperature Range': '-40°C to +100°C',
+        'Retention Time': '144 Hours (6 Days)',
+        'Material': 'Premium Aerospace Composite',
+        'Weight': '2.1 kg',
+        'Dimensions': '35cm x 25cm x 20cm'
+      },
+      sizes: [
+        { name: 'Medium', capacity: '5L', price: 25000 },
+        { name: 'Large', capacity: '8L', price: 27000 }
+      ],
+      images: [
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg',
+        '/src/assets/sample_img.jpeg'
+      ]
+    }
   }
+
+  const product = products[id as keyof typeof products] || products['1']
 
   const reviews = [
     {
@@ -88,7 +197,7 @@ const ProductDetail = () => {
         id: product.id,
         name: `${product.name} (${selectedSizeData.capacity})`,
         price: selectedSizeData.price,
-        image: img, // Using the single imported image
+        image: product.images[0],
         size: selectedSize
       })
     }
@@ -122,24 +231,27 @@ const ProductDetail = () => {
             <div className="space-y-4">
               <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                 <img
-                  src={img}
+                  src={product.images[selectedImage]}
                   alt={product.name}
                   className="w-full h-96 object-cover"
                 />
               </div>
               
               <div className="grid grid-cols-4 gap-2">
-                {[...Array(4)].map((_, index) => (
-                  <div
+                {product.images.map((image, index) => (
+                  <button
                     key={index}
-                    className={`relative overflow-hidden rounded-lg ${index === 0 ? 'ring-2 ring-blue-500' : ''}`}
+                    onClick={() => setSelectedImage(index)}
+                    className={`relative overflow-hidden rounded-lg ${
+                      selectedImage === index ? 'ring-2 ring-blue-500' : ''
+                    }`}
                   >
                     <img
-                      src={img}
+                      src={image}
                       alt={`${product.name} view ${index + 1}`}
                       className="w-full h-20 object-cover hover:scale-110 transition-transform duration-300"
                     />
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -176,12 +288,12 @@ const ProductDetail = () => {
 
               {/* Price */}
               <div className="flex items-center mb-6">
-                <span className="text-4xl font-bold text-gray-900">${product.price}</span>
+                <span className="text-4xl font-bold text-gray-900">₹{product.price.toLocaleString()}</span>
                 <span className="text-2xl text-gray-500 line-through ml-3">
-                  ${product.originalPrice}
+                  ₹{product.originalPrice.toLocaleString()}
                 </span>
                 <span className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold ml-4">
-                  Save ${product.originalPrice - product.price}
+                  Save ₹{(product.originalPrice - product.price).toLocaleString()}
                 </span>
               </div>
             </div>
@@ -221,7 +333,7 @@ const ProductDetail = () => {
                         <span className="font-semibold text-gray-900">{size.name}</span>
                         <span className="text-gray-600 ml-2">({size.capacity})</span>
                       </div>
-                      <span className="font-bold text-gray-900">${size.price}</span>
+                      <span className="font-bold text-gray-900">₹{size.price.toLocaleString()}</span>
                     </div>
                   </button>
                 ))}

@@ -33,6 +33,19 @@ const OrderConfirmation = () => {
     )
   }
 
+  const getPaymentMethodDisplay = (method: string) => {
+    switch (method) {
+      case 'card':
+        return 'Credit/Debit Card'
+      case 'upi':
+        return 'UPI'
+      case 'netbanking':
+        return 'Net Banking'
+      default:
+        return 'Credit/Debit Card'
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 pt-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,7 +63,7 @@ const OrderConfirmation = () => {
             Order Confirmed!
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Thank you for your purchase! Your ThermaVault containers are being prepared 
+            Thank you for your purchase! Your Tbox containers are being prepared 
             for shipment and will maintain perfect temperatures for 6 days.
           </p>
         </motion.div>
@@ -77,12 +90,12 @@ const OrderConfirmation = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Total Amount</span>
-                  <span className="font-semibold text-2xl text-gray-900">${orderTotal?.toFixed(2)}</span>
+                  <span className="font-semibold text-2xl text-gray-900">₹{Math.round(orderTotal).toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Payment Method</span>
                   <span className="font-semibold">
-                    {orderData.paymentMethod === 'card' ? 'Credit Card' : 'PayPal'}
+                    {getPaymentMethodDisplay(orderData.paymentMethod)}
                   </span>
                 </div>
               </div>
@@ -137,7 +150,7 @@ const OrderConfirmation = () => {
             {orderItems?.map((item: any, index: number) => (
               <div key={index} className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
                 <img
-                  src={item.image}
+                  src="/src/assets/sample_img.jpeg"
                   alt={item.name}
                   className="w-16 h-16 object-cover rounded-lg"
                 />
@@ -145,7 +158,7 @@ const OrderConfirmation = () => {
                   <h3 className="font-semibold text-gray-900">{item.name}</h3>
                   <p className="text-gray-600">Size: {item.size} • Quantity: {item.quantity}</p>
                 </div>
-                <span className="font-semibold text-xl">${(item.price * item.quantity).toFixed(2)}</span>
+                <span className="font-semibold text-xl">₹{(item.price * item.quantity).toLocaleString()}</span>
               </div>
             ))}
           </div>
@@ -228,17 +241,17 @@ const OrderConfirmation = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="mailto:support@thermavault.com"
+              href="mailto:support@tbox.com"
               className="text-blue-600 hover:text-blue-700 font-semibold"
             >
-              support@thermavault.com
+              support@tbox.com
             </a>
             <span className="hidden sm:inline text-gray-400">|</span>
             <a
-              href="tel:+1-555-123-4567"
+              href="tel:+91-9876543210"
               className="text-blue-600 hover:text-blue-700 font-semibold"
             >
-              +1 (555) 123-4567
+              +91 98765 43210
             </a>
           </div>
         </motion.div>

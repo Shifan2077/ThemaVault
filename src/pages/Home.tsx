@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {ArrowRight, Thermometer, Clock, Shield, Star, Users, Award, Zap} from 'lucide-react'
-import img from '../sample_img.jpeg'
 
 const Home = () => {
   const features = [
@@ -50,7 +49,7 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
         <div className="absolute inset-0 bg-black/20"></div>
-        <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/1314410/pexels-photo-1314410.jpeg')] bg-cover bg-center opacity-10"></div>
+        <div className="absolute inset-0 bg-[url('/src/assets/product-image.jpg')] bg-cover bg-center opacity-10"></div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <motion.div
@@ -60,7 +59,7 @@ const Home = () => {
           >
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
               <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                ThermaVault
+                Tbox
               </span>
               <br />
               <span className="text-4xl md:text-5xl font-light">
@@ -153,7 +152,7 @@ const Home = () => {
               </h2>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 From compact personal units to large-scale industrial containers, 
-                each ThermaVault is engineered for perfection.
+                each Tbox is engineered for perfection.
               </p>
               
               <div className="space-y-4 mb-8">
@@ -188,13 +187,13 @@ const Home = () => {
             >
               <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                 <img
-                  src={img}
+                  src="/src/assets/sample_img.jpeg"
                   alt="Premium Insulated Container"
                   className="w-full h-96 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="absolute bottom-6 left-6 text-white">
-                  <h3 className="text-2xl font-bold mb-2">ThermaVault Pro</h3>
+                  <h3 className="text-2xl font-bold mb-2">Tbox Pro</h3>
                   <p className="text-lg">Professional grade container</p>
                 </div>
               </div>
@@ -216,7 +215,7 @@ const Home = () => {
               Trusted by Professionals
             </h2>
             <p className="text-xl text-gray-600">
-              See what industry experts say about ThermaVault
+              See what industry experts say about Tbox
             </p>
           </motion.div>
 
@@ -257,7 +256,7 @@ const Home = () => {
               Ready to Experience 6-Day Perfection?
             </h2>
             <p className="text-xl mb-8 text-gray-200">
-              Join thousands of satisfied customers who trust ThermaVault for their critical temperature needs.
+              Join thousands of satisfied customers who trust Tbox for their critical temperature needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import {Star, ShoppingCart, Thermometer, Clock, Shield} from 'lucide-react'
 import { useCartStore } from '../store/cartStore'
 import toast from 'react-hot-toast'
-import img from '../sample_img.jpeg'
 
 const Products = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -21,75 +20,51 @@ const Products = () => {
   const products = [
     {
       id: '1',
-      name: 'ThermaVault Compact',
+      name: 'Tbox Mini',
       category: 'personal',
-      price: 299,
-      originalPrice: 399,
-      image: '../sample_img.jpeg',
-      rating: 4.9,
-      reviews: 127,
-      features: ['500ml Capacity', '6-Day Retention', 'Portable Design'],
-      sizes: ['Small', 'Medium']
-    },
-    {
-      id: '2',
-      name: 'ThermaVault Pro',
-      category: 'professional',
-      price: 599,
-      originalPrice: 799,
-      image: '../sample_img.jpeg',
-      rating: 5.0,
-      reviews: 89,
-      features: ['2L Capacity', '6-Day Retention', 'Professional Grade'],
-      sizes: ['Medium', 'Large']
-    },
-    {
-      id: '3',
-      name: 'ThermaVault Elite',
-      category: 'professional',
-      price: 899,
-      originalPrice: 1199,
-      image: '../sample_img.jpeg',
-      rating: 4.8,
-      reviews: 203,
-      features: ['5L Capacity', '6-Day Retention', 'Elite Features'],
-      sizes: ['Large', 'Extra Large']
-    },
-    {
-      id: '4',
-      name: 'ThermaVault Industrial',
-      category: 'industrial',
-      price: 1499,
-      originalPrice: 1999,
-      image: '../sample_img.jpeg',
-      rating: 4.9,
-      reviews: 156,
-      features: ['20L Capacity', '6-Day Retention', 'Industrial Strength'],
-      sizes: ['Extra Large', 'XXL']
-    },
-    {
-      id: '5',
-      name: 'ThermaVault Mini',
-      category: 'personal',
-      price: 199,
-      originalPrice: 249,
-      image: '../sample_img.jpeg',
+      price: 12000,
+      originalPrice: 15000,
+      image: '/src/assets/sample_img.jpeg',
       rating: 4.7,
       reviews: 94,
       features: ['250ml Capacity', '6-Day Retention', 'Ultra Compact'],
       sizes: ['Mini', 'Small']
     },
     {
-      id: '6',
-      name: 'ThermaVault Max',
-      category: 'industrial',
-      price: 2299,
-      originalPrice: 2899,
-      image: '../sample_img.jpeg',
+      id: '2',
+      name: 'Tbox Elite',
+      category: 'professional',
+      price: 15000,
+      originalPrice: 18000,
+      image: '/src/assets/sample_img.jpeg',
       rating: 5.0,
       reviews: 67,
-      features: ['50L Capacity', '6-Day Retention', 'Maximum Performance'],
-      sizes: ['XXL', 'XXXL']
+      features: ['50L Capacity', '6-Day Retention', 'Elite Performance'],
+      sizes: ['Large', 'Extra Large']
+    },
+    {
+      id: '3',
+      name: 'Tbox Industrial',
+      category: 'industrial',
+      price: 20000,
+      originalPrice: 25000,
+      image: '/src/assets/sample_img.jpeg',
+      rating: 4.9,
+      reviews: 156,
+      features: ['20L Capacity', '6-Day Retention', 'Industrial Strength'],
+      sizes: ['Extra Large', 'XXL']
+    },
+    {
+      id: '4',
+      name: 'Tbox Max',
+      category: 'professional',
+      price: 25000,
+      originalPrice: 30000,
+      image: '/src/assets/sample_img.jpeg',
+      rating: 4.8,
+      reviews: 203,
+      features: ['5L Capacity', '6-Day Retention', 'Maximum Features'],
+      sizes: ['Medium', 'Large']
     }
   ]
 
@@ -122,7 +97,7 @@ const Products = () => {
             Premium Container Collection
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Discover our complete range of ThermaVault containers, each engineered for 
+            Discover our complete range of Tbox containers, each engineered for 
             6-day temperature perfection
           </p>
         </motion.div>
@@ -154,7 +129,7 @@ const Products = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16"
         >
           {filteredProducts.map((product, index) => (
             <motion.div
@@ -167,12 +142,12 @@ const Products = () => {
               {/* Product Image */}
               <div className="relative overflow-hidden">
                 <img
-                  src={img}
+                  src={product.image}
                   alt={product.name}
                   className="w-full h-64 object-cover transition-transform duration-300 hover:scale-110"
                 />
                 <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                  Save ${product.originalPrice - product.price}
+                  Save ₹{product.originalPrice - product.price}
                 </div>
               </div>
 
@@ -211,9 +186,9 @@ const Products = () => {
 
                 {/* Price */}
                 <div className="flex items-center mb-4">
-                  <span className="text-3xl font-bold text-gray-900">${product.price}</span>
+                  <span className="text-3xl font-bold text-gray-900">₹{product.price.toLocaleString()}</span>
                   <span className="text-lg text-gray-500 line-through ml-2">
-                    ${product.originalPrice}
+                    ₹{product.originalPrice.toLocaleString()}
                   </span>
                 </div>
 
@@ -252,7 +227,7 @@ const Products = () => {
         >
           <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why ThermaVault Technology?
+              Why Tbox Technology?
             </h2>
             <p className="text-lg text-gray-600">
               Revolutionary science meets practical engineering

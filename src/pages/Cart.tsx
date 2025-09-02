@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import {Plus, Minus, Trash2, ShoppingBag, ArrowLeft} from 'lucide-react'
 import { useCartStore } from '../store/cartStore'
 import toast from 'react-hot-toast'
-import img from '../sample_img.jpeg'
 
 const Cart = () => {
   const { items, updateQuantity, removeItem, getTotalPrice, getTotalItems } = useCartStore()
@@ -23,8 +22,8 @@ const Cart = () => {
   }
 
   const subtotal = getTotalPrice()
-  const shipping = subtotal > 500 ? 0 : 29.99
-  const tax = subtotal * 0.08
+  const shipping = subtotal > 50000 ? 0 : 500 // Free shipping over ₹50,000
+  const tax = subtotal * 0.18 // 18% GST
   const total = subtotal + shipping + tax
 
   if (items.length === 0) {
@@ -39,7 +38,7 @@ const Cart = () => {
             <ShoppingBag className="h-24 w-24 text-gray-400 mx-auto mb-8" />
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Your Cart is Empty</h1>
             <p className="text-xl text-gray-600 mb-8">
-              Discover our amazing ThermaVault containers and start your journey to 6-day temperature perfection.
+              Discover our amazing Tbox containers and start your journey to 6-day temperature perfection.
             </p>
             <Link
               to="/products"
@@ -92,7 +91,7 @@ const Cart = () => {
                       {/* Product Image */}
                       <div className="flex-shrink-0">
                         <img
-                          src={img}
+                          src="/src/assets/sample_img.jpeg"
                           alt={item.name}
                           className="w-20 h-20 object-cover rounded-lg"
                         />
@@ -102,7 +101,7 @@ const Cart = () => {
                       <div className="flex-grow">
                         <h3 className="text-lg font-semibold text-gray-900">{item.name}</h3>
                         <p className="text-gray-600">Size: {item.size}</p>
-                        <p className="text-xl font-bold text-blue-600">${item.price}</p>
+                        <p className="text-xl font-bold text-blue-600">₹{item.price.toLocaleString()}</p>
                       </div>
 
                       {/* Quantity Controls */}
@@ -164,25 +163,25 @@ const Cart = () => {
               <div className="space-y-4 mb-6">
                 <div className="flex justify-between">
                   <span className="text-gray-600">Subtotal</span>
-                  <span className="font-semibold">${subtotal.toFixed(2)}</span>
+                  <span className="font-semibold">₹{subtotal.toLocaleString()}</span>
                 </div>
                 
                 <div className="flex justify-between">
                   <span className="text-gray-600">Shipping</span>
                   <span className="font-semibold">
-                    {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}
+                    {shipping === 0 ? 'Free' : `₹${shipping.toLocaleString()}`}
                   </span>
                 </div>
                 
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Tax</span>
-                  <span className="font-semibold">${tax.toFixed(2)}</span>
+                  <span className="text-gray-600">GST (18%)</span>
+                  <span className="font-semibold">₹{Math.round(tax).toLocaleString()}</span>
                 </div>
                 
                 <div className="border-t border-gray-200 pt-4">
                   <div className="flex justify-between">
                     <span className="text-xl font-bold text-gray-900">Total</span>
-                    <span className="text-xl font-bold text-gray-900">${total.toFixed(2)}</span>
+                    <span className="text-xl font-bold text-gray-900">₹{Math.round(total).toLocaleString()}</span>
                   </div>
                 </div>
               </div>
@@ -190,7 +189,7 @@ const Cart = () => {
               {shipping > 0 && (
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                   <p className="text-sm text-blue-800">
-                    Add ${(500 - subtotal).toFixed(2)} more for free shipping!
+                    Add ₹{(50000 - subtotal).toLocaleString()} more for free shipping!
                   </p>
                 </div>
               )}

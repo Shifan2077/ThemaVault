@@ -12,7 +12,7 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <Snowflake className="h-8 w-8 text-blue-400" />
-              <span className="text-2xl font-bold">ThermaVault</span>
+              <span className="text-2xl font-bold">Tbox</span>
             </div>
             <p className="text-gray-300 leading-relaxed">
               Revolutionary insulated containers that maintain perfect temperatures for 6 days. 
@@ -32,8 +32,8 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><Link to="/" className="text-gray-300 hover:text-white transition-colors">Home</Link></li>
               <li><Link to="/products" className="text-gray-300 hover:text-white transition-colors">Products</Link></li>
-              <li><a href="#technology" className="text-gray-300 hover:text-white transition-colors">Technology</a></li>
-              <li><a href="#about" className="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+              <li><a href="/technology" className="text-gray-300 hover:text-white transition-colors">Technology</a></li>
+              <li><a href="/about" className="text-gray-300 hover:text-white transition-colors">About Us</a></li>
             </ul>
           </div>
 
@@ -41,10 +41,10 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Customer Service</h3>
             <ul className="space-y-2">
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Shipping Info</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Returns</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Warranty</a></li>
+              <li><a href="/faq" className="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
+              <li><a href="/shipping" className="text-gray-300 hover:text-white transition-colors">Shipping Info</a></li>
+              <li><a href="/returns" className="text-gray-300 hover:text-white transition-colors">Returns</a></li>
+              <li><a href="/warranty" className="text-gray-300 hover:text-white transition-colors">Warranty</a></li>
             </ul>
           </div>
 
@@ -54,11 +54,11 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Mail className="h-4 w-4 text-blue-400" />
-                <span className="text-gray-300">info@thermavault.com</span>
+                <span className="text-gray-300">info@tbox.com</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-4 w-4 text-blue-400" />
-                <span className="text-gray-300">+1 (555) 123-4567</span>
+                <span className="text-gray-300">+91 93228 60625</span>
               </div>
               <div className="flex items-center space-x-3">
                 <MapPin className="h-4 w-4 text-blue-400" />
@@ -70,7 +70,7 @@ const Footer = () => {
 
         <div className="border-t border-gray-700 mt-8 pt-8 text-center">
           <p className="text-gray-400">
-            © 2024 ThermaVault. All rights reserved. | Privacy Policy | Terms of Service
+            © 2024 Tbox. All rights reserved. | Privacy Policy | Terms of Service
           </p>
         </div>
       </div>

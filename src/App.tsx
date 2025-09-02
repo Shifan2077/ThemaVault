@@ -12,6 +12,10 @@ import Checkout from './pages/Checkout'
 import OrderConfirmation from './pages/OrderConfirmation'
 import Technology from './pages/Technology'
 import About from './pages/About'
+import Warranty from './pages/Warranty'
+import ShippingInfo from './pages/ShippingInfo'
+import FAQ from './pages/FAQ'
+import Returns from './pages/Returns'
 
 function App() {
   return (
@@ -28,6 +32,10 @@ function App() {
             <Route path="/order-confirmation" element={<OrderConfirmation />} />
             <Route path="/technology" element={<Technology/>}></Route>
             <Route path="/about" element={<About/>}></Route>
+            <Route path="/faq" element={<FAQ/>}></Route>
+            <Route path="/shipping" element={<ShippingInfo/>}></Route>
+            <Route path="/returns" element={<Returns/>}></Route>
+            <Route path="/warranty" element={<Warranty/>}></Route>
           </Routes>
         </main>
         <Footer />

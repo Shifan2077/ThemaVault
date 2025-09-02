@@ -24,14 +24,17 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="relative">
-              <Snowflake className="h-8 w-8 text-blue-600" />
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-20 rounded-full blur-sm"></div>
-            </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              ThermaVault
-            </span>
+          <Link to="/" className="flex items-center space-x-3 py-2">
+            <div className="relative flex items-center">
+              {/* Replace this img src with your actual logo URL */}
+              <img 
+                src="/src/assets/Tbox.png" 
+                alt="ThermaVault Logo" 
+                className="h-12 md:h-16 w-auto object-contain"
+              /></div>
+            {/* <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              TBox
+            </span> */}
           </Link>
 
           {/* Desktop Navigation */}
