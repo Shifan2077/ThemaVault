@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import {ShoppingCart, Menu, X, Snowflake} from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCartStore } from '../store/cartStore'
+import tboxi from '../assets/Tbox.png' 
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -28,7 +29,7 @@ const Header = () => {
             <div className="relative flex items-center">
               {/* Replace this img src with your actual logo URL */}
               <img 
-                src="/src/assets/Tbox.png" 
+                src={tboxi} 
                 alt="ThermaVault Logo" 
                 className="h-12 md:h-16 w-auto object-contain"
               /></div>
