@@ -3,6 +3,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {ArrowRight, Thermometer, Clock, Shield, Star, Users, Award, Zap} from 'lucide-react'
+import samp from "../assets/sample_img.jpeg"
 
 const Home = () => {
   const features = [
@@ -187,7 +188,7 @@ const Home = () => {
             >
               <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                 <img
-                  src="/src/assets/sample_img.jpeg"
+                  src={samp}
                   alt="Premium Insulated Container"
                   className="w-full h-96 object-cover"
                 />

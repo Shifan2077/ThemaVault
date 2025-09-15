@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import {Plus, Minus, Trash2, ShoppingBag, ArrowLeft} from 'lucide-react'
 import { useCartStore } from '../store/cartStore'
 import toast from 'react-hot-toast'
+import samp from "../assets/sample_img.jpeg"
 
 const Cart = () => {
   const { items, updateQuantity, removeItem, getTotalPrice, getTotalItems } = useCartStore()
@@ -91,7 +92,7 @@ const Cart = () => {
                       {/* Product Image */}
                       <div className="flex-shrink-0">
                         <img
-                          src="/src/assets/sample_img.jpeg"
+                          src={samp}
                           alt={item.name}
                           className="w-20 h-20 object-cover rounded-lg"
                         />

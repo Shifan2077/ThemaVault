@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import {Star, ShoppingCart, Thermometer, Clock, Shield} from 'lucide-react'
 import { useCartStore } from '../store/cartStore'
 import toast from 'react-hot-toast'
+import samp from "../assets/sample_img.jpeg"
 
 const Products = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -24,7 +25,7 @@ const Products = () => {
       category: 'personal',
       price: 12000,
       originalPrice: 15000,
-      image: '/src/assets/sample_img.jpeg',
+      image: samp,
       rating: 4.7,
       reviews: 94,
       features: ['5L Capacity', '6-Day Retention', 'Ultra Compact'],
@@ -36,7 +37,7 @@ const Products = () => {
       category: 'professional',
       price: 15000,
       originalPrice: 18000,
-      image: '/src/assets/sample_img.jpeg',
+      image: samp,
       rating: 5.0,
       reviews: 67,
       features: ['12L Capacity', '6-Day Retention', 'Elite Performance'],
@@ -48,7 +49,7 @@ const Products = () => {
       category: 'industrial',
       price: 20000,
       originalPrice: 22000,
-      image: '/src/assets/sample_img.jpeg',
+      image: samp,
       rating: 4.9,
       reviews: 156,
       features: ['15L Capacity', '6-Day Retention', 'Industrial Strength'],
@@ -60,7 +61,7 @@ const Products = () => {
       category: 'professional',
       price: 25000,
       originalPrice: 30000,
-      image: '/src/assets/sample_img.jpeg',
+      image: samp,
       rating: 4.8,
       reviews: 203,
       features: ['25L Capacity', '6-Day Retention', 'Maximum Features'],

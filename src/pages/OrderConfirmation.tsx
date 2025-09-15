@@ -3,6 +3,7 @@ import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {CheckCircle, Package, Truck, Mail, Calendar, ArrowRight} from 'lucide-react'
+import samp from "../assets/sample_img.jpeg"
 
 const OrderConfirmation = () => {
   const location = useLocation()
@@ -150,7 +151,7 @@ const OrderConfirmation = () => {
             {orderItems?.map((item: any, index: number) => (
               <div key={index} className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
                 <img
-                  src="/src/assets/sample_img.jpeg"
+                  src={samp}
                   alt={item.name}
                   className="w-16 h-16 object-cover rounded-lg"
                 />

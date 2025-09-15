@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form'
 import {CreditCard, Truck, Shield, Lock, ArrowLeft} from 'lucide-react'
 import { useCartStore } from '../store/cartStore'
 import toast from 'react-hot-toast'
+import samp from "../assets/sample_img.jpeg"
 
 interface CheckoutForm {
   firstName: string
@@ -446,7 +447,7 @@ const Checkout = () => {
                   {items.map((item) => (
                     <div key={`${item.id}-${item.size}`} className="flex items-center space-x-3">
                       <img
-                        src="/src/assets/sample_img.jpeg"
+                        src={samp}
                         alt={item.name}
                         className="w-12 h-12 object-cover rounded-lg"
                       />

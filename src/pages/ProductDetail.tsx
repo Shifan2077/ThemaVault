@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import {Star, ShoppingCart, Truck, Shield, ArrowLeft, Plus, Minus, Thermometer, Clock, Award} from 'lucide-react'
 import { useCartStore } from '../store/cartStore'
 import toast from 'react-hot-toast'
+import samp from "../assets/sample_img.jpeg"
 
 const ProductDetail = () => {
   const { id } = useParams()
@@ -44,10 +45,10 @@ const ProductDetail = () => {
         { name: 'Small', capacity: '13L', price: 13000 }
       ],
       images: [
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg'
+        samp,
+        samp,
+        samp,
+        samp
       ]
     },
     '2': {
@@ -79,10 +80,10 @@ const ProductDetail = () => {
         { name: 'Extra Large', capacity: '18L', price: 18000 }
       ],
       images: [
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg'
+        samp,
+        samp,
+        samp,
+        samp
       ]
     },
     '3': {
@@ -114,10 +115,10 @@ const ProductDetail = () => {
         { name: 'XXL', capacity: '22L', price: 22000 }
       ],
       images: [
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg'
+        samp,
+        samp,
+        samp,
+        samp
       ]
     },
     '4': {
@@ -149,10 +150,10 @@ const ProductDetail = () => {
         { name: 'Large', capacity: '30L', price: 27000 }
       ],
       images: [
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg',
-        '/src/assets/sample_img.jpeg'
+        samp,
+        samp,
+        samp,
+        samp
       ]
     }
   }
